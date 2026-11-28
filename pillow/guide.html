@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>まくら 実装の手順（ご確認のあとにお渡しします）</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>まくら一覧・まくらベーシック・ハイブリッドエアー 実装の手順</title><style>
 :root{--fg:#1d2433;--sub:#5b6475;--line:#d9dee7;--bg:#fff;--soft:#f5f7fa;--acc:#1B224C;--code:#f3f4f7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:"Yu Gothic","YuGothic","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.8;font-size:15px}
 main{max-width:980px;margin:0 auto;padding:24px 16px 80px}h1{font-size:24px;margin:8px 0 16px}h2{font-size:20px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
@@ -11,10 +11,854 @@ pre{background:var(--code);padding:12px;border-radius:6px;overflow-x:auto;font-s
 button.copy{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:4px;cursor:pointer}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px}.card h3{margin:0 0 6px}
 .lab{font-size:12px;color:var(--sub)}
-</style></head><body><main><h1>まくら一覧・まくらベーシック・ハイブリッドエアー 実装の手順</h1>
-<p>実装の手順とShopify用のソースは、見本へのご合意のあとにお渡しします。</p>
-<p><a href="index.html">見本の一覧に戻る</a></p>
-</main><script>
+</style></head><body><main><p><a href="index.html">見本の一覧に戻る</a></p>
+<h1 id="h-fa0bd1e8">まくら一覧・まくらベーシック・ハイブリッドエアー：実装の手順</h1>
+<p>見本（<a href="https://hoshino60.github.io/limne-pages-mockup/pillow/">https://hoshino60.github.io/limne-pages-mockup/pillow/</a> ）の内容を、Shopifyに入れる手順です。足す節（まくら一覧の②③の節と、2つの商品ページのテキストの節）の入れ方は、2通りご用意しました（作り方A：セクションとして足す形／作り方B：「カスタムLiquid」の欄に貼る形）。本文は、どちらも同じです。作り方Bは、テーマのファイル（コード）の編集が要りません。管理画面の入力欄と、テーマエディタの「カスタムLiquid」の欄だけで入ります。</p>
+<h2 id="h-f4c117ee">1. 進め方と、入れるもの</h2>
+<div class="tw"><table><thead><tr><th>順</th><th>ページ</th><th>入れるもの</th><th>場所</th></tr></thead><tbody><tr><td>1</td><td>まくら一覧 <a href="https://limne.jp/collections/pillow">https://limne.jp/collections/pillow</a></td><td>ページタイトル・説明（meta description）、h1の文、②③の節（作り方A：<code>sections/limne-pillow-list.liquid</code>／作り方B：<code>code/pillow_list.liquid</code>）</td><td>管理画面のコレクション、テーマエディタ</td></tr><tr><td>2</td><td>まくらベーシック <a href="https://limne.jp/products/limne_pillow-basic">https://limne.jp/products/limne_pillow-basic</a></td><td>ページタイトル・説明（meta description）、テキストの節（作り方A：<code>sections/limne-pillow-basic-text.liquid</code>／作り方B：<code>code/pillow_basic_text.liquid</code>）</td><td>管理画面の商品、テーマエディタ</td></tr><tr><td>3</td><td>ハイブリッドエアー <a href="https://limne.jp/products/limne_pillow-hybrid-air">https://limne.jp/products/limne_pillow-hybrid-air</a></td><td>ページタイトル、テキストの節（作り方A：<code>sections/limne-pillow-hybrid-text.liquid</code>／作り方B：<code>code/pillow_hybrid_text.liquid</code>）</td><td>管理画面の商品、テーマエディタ</td></tr><tr><td>4</td><td>よくあるご質問 <a href="https://limne.jp/pages/faq">https://limne.jp/pages/faq</a></td><td>「リムネ まくら」の4問の文</td><td>テーマエディタのよくあるご質問のブロック</td></tr></tbody></table></div>
+<p><strong>節の入れ方（2通り）</strong></p>
+<div class="tw"><table><thead><tr><th></th><th>作り方A：セクション</th><th>作り方B：カスタムLiquid（貼るだけ）</th></tr></thead><tbody><tr><td>ファイル</td><td><code>sections/limne-pillow-list.liquid</code>・<code>sections/limne-pillow-basic-text.liquid</code>・<code>sections/limne-pillow-hybrid-text.liquid</code></td><td><code>code/pillow_list.liquid</code>・<code>code/pillow_basic_text.liquid</code>・<code>code/pillow_hybrid_text.liquid</code></td></tr><tr><td>テーマに足すもの</td><td>セクションのファイル3つ（テーマの「コードを編集」で作ります。下の「作り方Aの準備」）</td><td>なし（テーマエディタの「カスタムLiquid」の欄に貼ります）</td></tr><tr><td>テーマエディタでの置き方</td><td>「セクションを追加」→「LIMNE まくら一覧の節」「LIMNE まくらベーシックの節」「LIMNE ハイブリッドエアーの節」</td><td>「セクションを追加」→「カスタムLiquid」</td></tr><tr><td>マットレスへのリンクの足し引き</td><td>セクションの「ブロック」の入力欄で足し引き（コードは触りません。7章）</td><td>貼った中身の1行を足し引き（7章）</td></tr><tr><td>向いている場合</td><td>あとでリンクを足すときに、入力欄で直したい</td><td>コードの編集の画面を使わずに入れたい</td></tr></tbody></table></div>
+<p>本文と書式は、どちらも同じ（見本と同じ）です。同じページに両方を入れると、同じ節が2つ出ます。同じページには、どちらか1つだけを入れてください。どちらも、テーマの複製・テーマの公開は要りません。</p>
+<p>ファイルの中身は、手順書のページ（<a href="https://hoshino60.github.io/limne-pages-mockup/pillow/guide.html">https://hoshino60.github.io/limne-pages-mockup/pillow/guide.html</a> ）の8章の「コピー」、またはZIPを展開した <code>shopify</code> フォルダの中の sections・code のファイルをメモ帳で開いて、全文をコピーします。</p>
+<p><strong>作り方Aの準備（作り方Aのときだけ。1回だけ）</strong></p>
+<ol><li>「オンラインストア」→「テーマ」→ 作業するテーマの「…」→「コードを編集」を開きます。</li><li>左のフォルダの一覧で「sections」フォルダをクリックし、フォルダ名を右クリックして「新しいファイル...」を選びます（フォルダを選んで「新しいファイル」のアイコンを押しても同じです）。ファイル名を <code>limne-pillow-list.liquid</code> と、拡張子まで入れて、キーボードの Enter キーを押します。開いたファイルに中身が入っている場合は、すべて消します。その後、<code>sections/limne-pillow-list.liquid</code> の中身を全部貼って「保存」します。保存したあと、左の一覧に <code>limne-pillow-list.liquid</code> が1つだけあることを確かめてください。</li><li>同じように、<code>limne-pillow-basic-text.liquid</code>（中身は <code>sections/limne-pillow-basic-text.liquid</code>）と <code>limne-pillow-hybrid-text.liquid</code>（中身は <code>sections/limne-pillow-hybrid-text.liquid</code>）を作って保存します。</li><li>保存したとき、赤い警告が出なければ入っています。赤い警告が出て保存できないときは、そのまま進めず、警告の文をLANYにお知らせください（そのページは、作り方Bで入れられます）。</li></ol>
+<p>ファイルを作る操作は、Shopifyのヘルプ「テーマコードの編集」（<a href="https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/edit-code/edit-theme-code">https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/edit-code/edit-theme-code</a> ）の「新しいテーマファイルを追加する」と同じです。画面に「新しいセクションを追加」と出る場合は、そこから作れます。その画面で <code>.liquid</code> が自動で付くときは、<code>limne-pillow-list</code> のように、拡張子を除いた名前を入れます。</p>
+<p>ファイルを作っただけでは、どのページにも何も出ません。2〜4章の手順で、テーマエディタからセクションを足して保存すると、表示されます。</p>
+<ul><li>どちらの作り方のファイルも、中身は、表示するページで絞ってあります（作り方Bは <code>collection.handle == 'pillow'</code> などの条件です。作り方Aは、同じ条件のハンドルを、セクションの設定「表示するコレクションのハンドル」「表示する商品のハンドル」に初期値として持たせています。設定は初期値のまま使います）。同じテンプレートをほかのページが使っていても、そのページには出ません。まくら一覧は、セット一覧（<a href="https://limne.jp/collections/set">https://limne.jp/collections/set</a> ）と同じテンプレートを使っているので、この条件で、まくら一覧にだけ出るようにしています。</li><li>作り方Bで使う「カスタムLiquid」の欄は50KBまでです。<code>code/</code> の3ファイルとも収まっています。</li><li>公開中のテーマは、お客様が見ているテーマです。公開中のテーマで作業する場合は、「保存」した内容がそのままお客様の画面に出る前提で、貼ったあと（作り方Aでは、セクションを足したあと）は、保存の前に、エディタのプレビュー（パソコンとスマートフォン）で、6章の「保存の前」の点を確かめてください。</li><li>テーマを複製しなくても入れられますが、作業の前にテーマを複製して控えを取っておくと、元に戻せます（Shopifyのヘルプでも、カスタマイズの前に控えを作ることが勧められています）。</li><li>今の説明画像の欄は、変えません。動画と「テレビや雑誌で紹介されました」の画像を含めて、今のまま使います。画像の中の「大きめ」の記載（まくらベーシックは「横幅65cm」の記載も）は、今のまま残ります。画像の差し替えは、今回の作業に含めていません。テキストの節には、画像と動画は入っていません。</li><li>検査：Shopify公式のTheme Check（3.30.1）で、どちらの作り方のファイルもエラー0件です。警告は、作り方Bの「/collections と直接書かずに routes を使う」の3件だけで、表示には影響しません（作り方Aは警告0件です）。描画の検査で、どちらも、対象のページだけに出て、見本と同じ本文になることを確かめています。実際のテーマに入れての確認は、まだ行っていません。保存の前に、6章の「保存の前」の点を確かめてください。</li></ul>
+<h2 id="h-041dc0fe">2. まくら一覧</h2>
+<ol><li>管理画面「商品管理」→「コレクション」→「まくら」を開きます。ページの下の方にある、検索結果での表示の欄（「検索エンジンでの表示」などの名前です）の編集を開き、その中の「ページタイトル」と「説明」を、下の「変更後」にして保存します。</li><li>同じ画面の上の方にある、コレクションの本文の欄（こちらも名前は「説明」ですが、手順1の検索結果用の「説明」とは別の欄です）に入っている見出し（h1）の文だけを、下の「変更後」の文に替えて保存します。ほかは変えません。</li><li>テーマエディタで、表示するページをまくら一覧（<a href="https://limne.jp/collections/pillow">https://limne.jp/collections/pillow</a> ）に切り替えてから作業します（同じテンプレートを使うほかのコレクションを表示していると、足した節は出ません）。【作り方A】商品の並び（コレクションのセクション）の直後に「セクションを追加」→「LIMNE まくら一覧の節」を足します（貼るものはありません。セクションの設定とブロックは、初期値のままにします）。【作り方B】商品の並び（コレクションのセクション）の直後に「セクションを追加」→「カスタムLiquid」を足し、<code>code/pillow_list.liquid</code> の中身を全部貼ります。どちらの場合も、ブランドの説明の文（「Limne（リムネ）は、…」）のセクションより上に来ます。プレビューで確かめてから「保存」します。</li></ol>
+<p><strong>ページタイトル</strong></p>
+<p>今：</p>
+<p>```text</p>
+<p>まくら一覧｜高さ・素材で選ぶ独自素材の体圧分散設計-リムネ【公式】</p>
+<p>```</p>
+<p>変更後：</p>
+<p>```text</p>
+<p>ウレタン枕の一覧｜まくらベーシック・ハイブリッドエアー-リムネ【公式】</p>
+<p>```</p>
+<p><strong>説明（meta description）</strong></p>
+<p>今：</p>
+<p>```text</p>
+<p>LIMNEのまくら一覧。リムネまくらベーシック19,900円とハイブリッドエアー27,900円の2種類に加え、特殊ケア繊維NAGARERU枕カバー付きセット、マットレスとのセットも掲載しています。</p>
+<p>```</p>
+<p>変更後：</p>
+<p>```text</p>
+<p>LIMNEのウレタン枕の一覧。本体はどちらもオリジナルウレタンフォーム。高さ9cmのまくらベーシック（19,900円）と、表裏上下で4通りの寝心地を選べるハイブリッドエアー（27,900円）。枕カバー付きのセット、マットレスとのセットも掲載しています。</p>
+<p>```</p>
+<p><strong>h1</strong></p>
+<p>今：</p>
+<p>```text</p>
+<p>理想の寝姿勢で首・肩の負担を解き放つ。独自素材の体圧分散が「深い回復」を支えるまくら一覧</p>
+<p>```</p>
+<p>変更後：</p>
+<p>```text</p>
+<p>理想の寝姿勢で首・肩の負担を解き放つ。独自素材の体圧分散が「深い回復」を支える、リムネのウレタン枕一覧</p>
+<p>```</p>
+<h2 id="h-25830ba7">3. まくらベーシック</h2>
+<p>このページには「カスタムLiquid」のセクションが2つあります。説明画像が並んでいるのは、上の方の1つ目です（<code>pillow_new_01_01</code> の画像から始まる欄）。</p>
+<ol><li>管理画面「商品管理」→「まくらベーシック」を開き、検索結果での表示の欄の編集で、「ページタイトル」と「説明」を、下の「変更後」にして保存します。h1（商品名）は変えません。</li><li>テーマエディタでまくらベーシックを開きます。【作り方A】説明画像の欄（<code>pillow_new_01_01</code> の画像から始まる「カスタムLiquid」）の直前に、「セクションを追加」→「LIMNE まくらベーシックの節」を足します（貼るものはありません。セクションの設定とブロックは、初期値のままにします）。【作り方B】説明画像の欄（<code>pillow_new_01_01</code> の画像から始まる「カスタムLiquid」）の直前に、新しい「カスタムLiquid」を足し、<code>code/pillow_basic_text.liquid</code> の中身を全部貼ります。どちらの場合も、説明画像の欄は、そのままにします。プレビューで確かめてから「保存」します。</li></ol>
+<p><strong>ページタイトル</strong></p>
+<p>今：</p>
+<p>```text</p>
+<p>リムネまくらベーシック｜高さ9cmのウレタンまくら-リムネ【公式】</p>
+<p>```</p>
+<p>変更後：</p>
+<p>```text</p>
+<p>寝返りをサポートするまくら | 高さ9㎝ウレタンまくら-リムネ【公式】</p>
+<p>```</p>
+<p><strong>説明（meta description）</strong></p>
+<p>今：</p>
+<p>```text</p>
+<p>リムネまくら ベーシックは62×37×9cm・約1.3kgのオリジナルウレタンフォーム枕。様々な寝方へすばやくフィットします。側地カバーは家庭で洗濯でき、本体は洗えません。19,900円（税込）・送料無料（沖縄・離島を除く）。</p>
+<p>```</p>
+<p>変更後：</p>
+<p>```text</p>
+<p>リムネまくら ベーシックは、寝返りをサポートする高さ9cmのウレタンまくら。様々な寝方へすばやくフィットします。約1.3kg。側地カバーは家庭で洗濯でき、本体は洗えません。19,900円（税込）・送料無料（沖縄・離島を除く）。</p>
+<p>```</p>
+<h2 id="h-10acdd8d">4. ハイブリッドエアー</h2>
+<p>このページにも「カスタムLiquid」のセクションが2つあります。説明画像が並んでいるのは、上の方の1つ目です（<code>hyblid-air_01_01</code> の画像から始まる欄）。</p>
+<ol><li>管理画面でハイブリッドエアーを開き、検索結果での表示の欄の編集で、「ページタイトル」を、下の「変更後」にして保存します。「説明」とh1（商品名）は変えません。</li><li>テーマエディタでハイブリッドエアーを開きます。【作り方A】説明画像の欄（<code>hyblid-air_01_01</code> の画像から始まる「カスタムLiquid」）の直前に、「セクションを追加」→「LIMNE ハイブリッドエアーの節」を足します（貼るものはありません。セクションの設定とブロックは、初期値のままにします）。【作り方B】説明画像の欄（<code>hyblid-air_01_01</code> の画像から始まる「カスタムLiquid」）の直前に、新しい「カスタムLiquid」を足し、<code>code/pillow_hybrid_text.liquid</code> の中身を全部貼ります。どちらの場合も、説明画像の欄は、そのままにします。プレビューで確かめてから「保存」します。</li></ol>
+<p><strong>ページタイトル</strong></p>
+<p>今：</p>
+<p>```text</p>
+<p>リムネまくら ハイブリッドエアー｜表裏上下で4通りの寝心地になる通気性まくら-リムネ【公式】</p>
+<p>```</p>
+<p>変更後：</p>
+<p>```text</p>
+<p>4通りの寝心地と通気性の良い枕 | ハイブリッドエアー-リムネ【公式】</p>
+<p>```</p>
+<p>ご参考（今回の作業には含めていません）：説明画像の欄の <code>hyblid-air_01_17</code> の行は、画像のファイルが見つからず、公開中のページで画像が表示されていません（2026年11月28日に確認。<a href="https://cdn.shopify.com/s/files/1/0434/3758/8643/files/hyblid-air_01_17.png?v=1783402843">https://cdn.shopify.com/s/files/1/0434/3758/8643/files/hyblid-air_01_17.png?v=1783402843</a> ）。「THERMAL COMFORT」の画像と「上層　オープンセル層」の画像の間です。</p>
+<h2 id="h-c347563a">5. よくあるご質問（まくらの4問）</h2>
+<p>テーマエディタで <a href="https://limne.jp/pages/faq">https://limne.jp/pages/faq</a> を開き、「リムネ まくら」の見出しの下の、次の4問のブロックで、質問と回答の欄を直します。改行の位置は、今の回答と同じく、段落の間を1行あけます。ほかの問い（枕カバー・箱・使用期間・臭いなど）は変えません。直したら、プレビューで4問の文を確かめてから「保存」します。</p>
+<p>今のページでは、このブロックの質問と回答が、画面と、検索エンジン向けの情報（構造化データの FAQPage）の両方に、同じ文で出ています（まくらの節の11問で確かめました）。保存のあと、構造化データも同じ文に変わったかを、6章で確かめます。</p>
+<p><strong>Q.枕の高さは調節できますか？</strong></p>
+<p>変更後の回答：</p>
+<p>```text</p>
+<p>A.リムネのまくら（まくらベーシック：高さ9cm、ハイブリッドエアー：厚み8.5cm）は、理想の寝姿勢をサポートするために、あらかじめ頭部の沈み込みを計算して設計されております。</p>
+<p>高さを調節するための付属品はございませんので、そのままお使いください。</p>
+<p>```</p>
+<p><strong>Q.枕に上下左右、裏表はありますか？</strong></p>
+<p>変更後の回答：</p>
+<p>```text</p>
+<p>A.まくらベーシックは、上下・表裏どちらでもお使いいただけます。向きを変えても、寝心地は変わりません。</p>
+<p>両面をバランスよくお使いください。</p>
+<p>ハイブリッドエアーは、表裏（SOFT面・HARD面）と上下（くぼみの向き）を入れ替えて、4通りの寝心地を選べます。</p>
+<p>```</p>
+<p><strong>Q.普段使っている枕よりも柔らかく感じます。</strong></p>
+<p>変更後の回答：</p>
+<p>```text</p>
+<p>A.まくらベーシックは、やわらかすぎず、かたすぎない弾力性が特徴のまくらです。</p>
+<p>普段お使いの枕と比較すると柔らかく感じるかもしれないのですが、この柔らかさが、適度に頭部を沈み込ませ、理想の寝姿勢をサポート致します。</p>
+<p>ハイブリッドエアーは、SOFT面とHARD面で感触が違います。しっかり支える寝心地がお好みの場合は、HARD面を上にしてお使いください。</p>
+<p>はじめは違和感を感じるかもしれませんが、徐々に身体が慣れて、リムネまくら特有の心地よさを体感いただけるかと思います。</p>
+<p>ご使用いただく感覚は個人で異なりますので、特定の部位に痛みが生じた場合などは、状況に応じて専門医にご相談ください。</p>
+<p>```</p>
+<p><strong>Q.普段使っている枕よりもサイズが大きく感じます。</strong>　→　質問を「Q.枕のサイズを教えてください。」に替えます</p>
+<p>変更後の回答：</p>
+<p>```text</p>
+<p>A.まくらベーシックは62cm × 37cm × 高さ9cm、ハイブリッドエアーは65cm × 40cm × 厚み8.5cmです。</p>
+<p>まくらベーシックは、リムネマットレスとの相性を考慮し、互いのメリットを最大限に発揮できるように開発されております。</p>
+<p>まくらを、マットレスの頂点に合わせて設置頂くことで、身体の位置が、マットレスの溝部分にぴったりと沿うように設計されております。</p>
+<p>是非、リムネマットレスと組み合わせてご体感くださいませ。</p>
+<p>```</p>
+<h2 id="h-f8058b66">6. 確認</h2>
+<p><strong>保存の前（テーマエディタのプレビューで）</strong></p>
+<ul><li>3ページとも見本と同じ見た目か（パソコンとスマートフォン）。見本：<a href="https://hoshino60.github.io/limne-pages-mockup/pillow/">https://hoshino60.github.io/limne-pages-mockup/pillow/</a></li><li>プレビューするページを切り替えて、ほかのコレクション・商品のページ（セット一覧 <a href="https://limne.jp/collections/set">https://limne.jp/collections/set</a> など）に、足した節が出ていないか</li><li>同じページに、作り方Aのセクションと、作り方Bの「カスタムLiquid」の両方を入れていないか（両方を入れると、同じ節が2つ出ます）</li><li>まくら一覧の③と、2つの商品ページのリンクの行き先が、意図したページ（マットレス一覧、スフエアーモデル、3つのセット）か</li><li>2つの商品ページで、足したテキストの節の下に、今の説明画像（まくらベーシックの動画と、「テレビや雑誌で紹介されました」の画像を含みます）が、今のまま表示されているか</li><li>よくあるご質問の4問：質問と回答が「変更後」のとおりか</li></ul>
+<p><strong>保存のあと（公開中のページで）</strong></p>
+<ul><li>上の点を、公開中のページ（パソコンとスマートフォン）でも確かめます</li><li>よくあるご質問：ページのソースの中の構造化データ（FAQPage）が、直した4問と同じ文になっているか。なっていない場合は、構造化データを出している箇所も直す必要があるので、LANYにお知らせください</li><li>公開後、LANYが Search Console で3ページの「インデックス登録をリクエスト」を行います</li><li>マットレスへのリンクのクリックは、リンクに付けた目印（<code>data-lm-link="pillow-to-mattress"</code>）で計測できます。GTMの設定は、公開のあとに担当を決めて行います</li></ul>
+<h2 id="h-6d4a67ea">7. 今後のこと</h2>
+<ul><li>TPEマットレスとリカバリーマットレスが発売されたら、まくら一覧の③に、そのマットレス（とセット）へのリンクを足します。入れる文と値は、LANYがご用意します。</li><li>【作り方A】テーマエディタでまくら一覧（<a href="https://limne.jp/collections/pillow">https://limne.jp/collections/pillow</a> ）を開き、「LIMNE まくら一覧の節」のセクションで「ブロックを追加」→「マットレスへのリンク」を足して、「リンクの文」「リンク先」「計測用の名前」を入れて保存します。リンクを外すときは、そのブロックを削除します。並べ替えは、ブロックのドラッグで行います（1つ目のリンクが、色の付いたボタンになります）。2つの商品ページの節のリンクも、同じやり方で足し引きできます。</li><li>【作り方B】貼った中身（<code>code/pillow_list.liquid</code> と同じもの）の <code>&lt;div class="lm-links"&gt;</code> の中に、1行足して保存します。</li></ul>
+<h2 id="files">8. ファイルの中身（コピー用）</h2>
+<p>どのファイルも「コピー」でクリップボードに入ります。sections の3つは作り方A（テーマの「コードを編集」で sections に作ります。手順書の1章の「作り方Aの準備」）、code の3つは作り方B（テーマエディタで足した「カスタムLiquid」の欄に、中身をすべて貼ります。手順書の2〜4章）で使います。一式は <a href="limne-pillow-shopify.zip">limne-pillow-shopify.zip</a> でもダウンロードできます（フォルダの名前は手順書と同じ）。</p><p class="lab">Shopify公式の検査ツール（Theme Check 3.30.1）で、どのファイルもエラー0件です。警告は、code の3ファイルの「/collections と直接書かずに routes を使う」の3件だけで、表示には影響しません（sections の3ファイルは警告0件です）。</p>
+<div class="file"><h4><span>code/pillow_basic_text.liquid</span><button class="copy" data-t="c1" data-label="コピー">コピー</button></h4><div class="body"><pre id="c1">{% comment %}
+  まくらベーシック（https://limne.jp/products/limne_pillow-basic ）の、説明画像の文字をページの文字にした節。
+  置き方：まくらベーシックのテンプレートで、説明画像が並んでいる1つ目の「カスタムLiquid」のセクションの直前に、新しい「カスタムLiquid」のセクションを足し、この中身を全部貼ります。
+  表示：product.handle が &#x27;limne_pillow-basic&#x27; のページだけに出ます（ほかのページが同じテンプレートを使っていても出ません）。
+  リンクの計測の目印：data-lm-link=&quot;pillow-to-mattress&quot;（GTMのクリックの計測に使います）。
+{% endcomment %}
+{%- if product.handle == &#x27;limne_pillow-basic&#x27; -%}
+&lt;style&gt;
+.lm-pl{--ink:#524349;--sub:#756870;--line:#ded7cf;--panel:#f3f0ed;--btn:#c0a294;max-width:960px;margin:0 auto;padding:64px 20px 8px;color:var(--ink);font-size:15px;line-height:1.95;letter-spacing:.04em}
+.lm-pl *{box-sizing:border-box}
+.lm-pl .lm-eyebrow{display:block;margin:0 0 6px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.24em;color:var(--sub)}
+.lm-pl h2{margin:0 0 28px;text-align:center;font-size:24px;font-weight:400;line-height:1.6;letter-spacing:.12em}
+.lm-pl h3{margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:.08em}
+.lm-pl p{margin:0 0 12px}
+.lm-pl ul{margin:0 0 14px;padding-left:1.3em}
+.lm-pl li{margin:4px 0}
+.lm-pl .lm-lead{max-width:760px;margin:0 auto 24px;text-align:center}
+.lm-pl .lm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 8px}
+.lm-pl .lm-cards.two{grid-template-columns:repeat(2,1fr)}
+.lm-pl .lm-card{padding:22px 22px 18px;background:#fff;border:1px solid var(--line);font-size:14px}
+.lm-pl .lm-card h3{margin:0 0 12px}
+.lm-pl .lm-card p{margin:0 0 10px;line-height:1.9}
+.lm-pl .lm-card .lm-more{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lm-pl .lm-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}
+.lm-pl .lm-links a{display:inline-block;min-width:280px;padding:14px 26px;border:1px solid var(--btn);border-radius:50px;color:var(--ink);text-align:center;text-decoration:none;font-size:13px;letter-spacing:.12em}
+.lm-pl .lm-links a:first-child{background:var(--btn);color:#3f3237}
+.lm-pl table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.lm-pl th,.lm-pl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.lm-pl th{background:var(--panel);font-weight:500}
+.lm-pl .lm-th{display:none}
+.lm-pl + .lm-pl{padding-top:40px}
+@media (max-width:749px){.lm-pl{font-size:14px;padding-top:48px}.lm-pl h2{font-size:20px}.lm-pl .lm-cards,.lm-pl .lm-cards.two{grid-template-columns:1fr}.lm-pl .lm-links a{display:block;width:100%;min-width:0;padding:14px 16px;letter-spacing:.04em}.lm-pl table{display:block;background:none;font-size:13px}.lm-pl tbody,.lm-pl tr,.lm-pl td{display:block}.lm-pl tr:first-child{display:none}.lm-pl tr{margin:0 0 10px;border:1px solid var(--line)}.lm-pl td{border:0;border-top:1px solid var(--line);padding:8px 12px}.lm-pl td:first-child{border-top:0;background:var(--panel);font-weight:500}.lm-pl .lm-th{display:inline;color:var(--sub)}}
+&lt;/style&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;寝返りをサポートする、リムネまくら ベーシック&lt;/h2&gt;
+&lt;p&gt;目指したのは、柔軟性×包容力による理想の寝姿勢。理想的な睡眠環境を追求した、新しい「まくら」誕生。&lt;/p&gt;
+&lt;h3&gt;柔軟性 × 反発性&lt;/h3&gt;
+&lt;p&gt;高評価の秘密は、柔軟性 × 反発性。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;柔軟性：首回りへ違和感をかけずにフィット。寝返りをサポートし理想の睡眠環境を整えます。&lt;/li&gt;
+&lt;li&gt;反発性：やわらかすぎず、かたすぎない弾力性で頭、首を包み込み支え、心地よい睡眠をサポート。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;リムネまくらの特徴&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;point 01：包み込まれる気持ちよさと支えられる安定感&lt;/li&gt;
+&lt;li&gt;point 02：綺麗な寝姿勢を作る適切な高さ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;point 01　リムネマットレスの気持ちよさと安定感を、まくらでも実現&lt;/h3&gt;
+&lt;p&gt;リムネマットレスで使用している高反発素材「スフエアー」をまくら用に改良。リムネらしさのある、やわらかさと安定感を追求。様々な寝方へ素早くフィットし、自然な寝姿勢をサポートします。&lt;/p&gt;
+&lt;p&gt;圧力分散性にも優れているため、頭や首をいたわり、睡眠環境をサポートします。&lt;/p&gt;
+&lt;p&gt;※体圧分散の測定（下の画像の図）：80kg 男性（2024年12月1日体圧分散測定器にて測定）&lt;/p&gt;
+&lt;p&gt;リムネマットレスとリムネまくらの組み合わせで体全体を面で支える構造に。&lt;/p&gt;
+&lt;p&gt;まくらベーシックは、適度な反発性を持ち、スムーズな寝返りを手助けします。リムネマットレスとの相性を考えて開発しました。&lt;/p&gt;
+&lt;div class=&quot;lm-links&quot;&gt;&lt;a href=&quot;/collections/mattress&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_basic_pdp&quot; data-lm-dest=&quot;mattress_list&quot;&gt;マットレス一覧を見る&lt;/a&gt;&lt;/div&gt;
+&lt;h3&gt;point 02　首のカーブをサポートする高さで、首まわりへアプローチ&lt;/h3&gt;
+&lt;p&gt;首のカーブをサポートする高さで首まわりへアプローチ。&lt;/p&gt;
+&lt;p&gt;リムネまくら ベーシックの高さは9cmです。&lt;/p&gt;
+&lt;p&gt;睡眠姿勢を支える高さ：他社マクラは、沈み込みと高さの関係で首元が窮屈になっているのに対し、リムネまくらは首元が窮屈にならず、呼吸のしやすい自然な睡眠姿勢を保てています。&lt;/p&gt;
+&lt;p&gt;横向きでも落ち込まずに睡眠姿勢を支えます。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;納得して選んでほしいから教える、まくら選びのチェックポイント&lt;/h2&gt;
+&lt;h3&gt;CHECK 01　高さ&lt;/h3&gt;
+&lt;p&gt;枕の理想的な高さは、立ったときの姿勢を横になってもキープできている状態と言われております。オーダーメイドの枕でも、作る際は、店頭のマットレスか機械に体を合わせて作るため、後日家で寝ていると、首元がしっくりこないといったこともあるので注意が必要です。&lt;/p&gt;
+&lt;p&gt;まくらベーシックの高さは？&lt;/p&gt;
+&lt;p&gt;まくらベーシックの素材は、あなたの頭の重さに合わせて適切に沈み込み、最適な寝姿勢に近づけます。また、リムネならではの気持ち良さは崩さずに、より多くの方へご満足いただけるようになっております。&lt;/p&gt;
+&lt;h3&gt;CHECK 02　かたさ&lt;/h3&gt;
+&lt;p&gt;硬すぎる枕は、頭が沈み込まず跳ね返してしまうので、首まわりの筋肉が緊張してしまうため、圧迫感がないものが良いと言われております。柔らかすぎる枕は、沈み込みによる底つき感が出て、無理な体勢を作ってしまい、首の負担を感じる場合があります。そのため、ちょうど良い柔らかさで、就寝の際に首回りに圧迫感を感じないものがおすすめです。&lt;/p&gt;
+&lt;p&gt;まくらベーシックの かたさ は？&lt;/p&gt;
+&lt;p&gt;まくらベーシックは、柔軟性に優れているだけでなく、弾力性も感じられるため、首回りをいたわり、くつろげる睡眠環境で、皆様の安眠をサポートします。ボーリングの玉（平均的な頭の重さ5kg）を置いてもリムネが理想とする沈み込みをかなえます。&lt;/p&gt;
+&lt;h3&gt;CHECK 03　寝返りのしやすさ&lt;/h3&gt;
+&lt;p&gt;眠っている際に、ひと晩で20回ほど寝返りをすると言われており、寝返りがうまくできないと血流が悪くなることで、身体へ負担がかかってしまうことがあります。&lt;/p&gt;
+&lt;p&gt;まくらベーシックの寝返りは？&lt;/p&gt;
+&lt;p&gt;まくらベーシックは、適度な反発性を持っており、スムーズな寝返りを手助けします。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;枕カバーはいつも清潔に&lt;/h2&gt;
+&lt;p&gt;カバーが取り外し可能で、洗濯機で丸洗いできます。枕本体（ウレタンフォーム）は洗えません。&lt;/p&gt;
+&lt;/section&gt;
+{%- endif -%}
+</pre></div></div>
+<div class="file"><h4><span>code/pillow_hybrid_text.liquid</span><button class="copy" data-t="c2" data-label="コピー">コピー</button></h4><div class="body"><pre id="c2">{% comment %}
+  ハイブリッドエアー（https://limne.jp/products/limne_pillow-hybrid-air ）の、説明画像の文字をページの文字にした節（最後にマットレスへの導線）。
+  置き方：ハイブリッドエアーのテンプレートで、説明画像が並んでいる1つ目の「カスタムLiquid」のセクションの直前に、新しい「カスタムLiquid」のセクションを足し、この中身を全部貼ります。
+  表示：product.handle が &#x27;limne_pillow-hybrid-air&#x27; のページだけに出ます（ほかのページが同じテンプレートを使っていても出ません）。
+  リンクの計測の目印：data-lm-link=&quot;pillow-to-mattress&quot;（GTMのクリックの計測に使います）。
+{% endcomment %}
+{%- if product.handle == &#x27;limne_pillow-hybrid-air&#x27; -%}
+&lt;style&gt;
+.lm-pl{--ink:#524349;--sub:#756870;--line:#ded7cf;--panel:#f3f0ed;--btn:#c0a294;max-width:960px;margin:0 auto;padding:64px 20px 8px;color:var(--ink);font-size:15px;line-height:1.95;letter-spacing:.04em}
+.lm-pl *{box-sizing:border-box}
+.lm-pl .lm-eyebrow{display:block;margin:0 0 6px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.24em;color:var(--sub)}
+.lm-pl h2{margin:0 0 28px;text-align:center;font-size:24px;font-weight:400;line-height:1.6;letter-spacing:.12em}
+.lm-pl h3{margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:.08em}
+.lm-pl p{margin:0 0 12px}
+.lm-pl ul{margin:0 0 14px;padding-left:1.3em}
+.lm-pl li{margin:4px 0}
+.lm-pl .lm-lead{max-width:760px;margin:0 auto 24px;text-align:center}
+.lm-pl .lm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 8px}
+.lm-pl .lm-cards.two{grid-template-columns:repeat(2,1fr)}
+.lm-pl .lm-card{padding:22px 22px 18px;background:#fff;border:1px solid var(--line);font-size:14px}
+.lm-pl .lm-card h3{margin:0 0 12px}
+.lm-pl .lm-card p{margin:0 0 10px;line-height:1.9}
+.lm-pl .lm-card .lm-more{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lm-pl .lm-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}
+.lm-pl .lm-links a{display:inline-block;min-width:280px;padding:14px 26px;border:1px solid var(--btn);border-radius:50px;color:var(--ink);text-align:center;text-decoration:none;font-size:13px;letter-spacing:.12em}
+.lm-pl .lm-links a:first-child{background:var(--btn);color:#3f3237}
+.lm-pl table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.lm-pl th,.lm-pl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.lm-pl th{background:var(--panel);font-weight:500}
+.lm-pl .lm-th{display:none}
+.lm-pl + .lm-pl{padding-top:40px}
+@media (max-width:749px){.lm-pl{font-size:14px;padding-top:48px}.lm-pl h2{font-size:20px}.lm-pl .lm-cards,.lm-pl .lm-cards.two{grid-template-columns:1fr}.lm-pl .lm-links a{display:block;width:100%;min-width:0;padding:14px 16px;letter-spacing:.04em}.lm-pl table{display:block;background:none;font-size:13px}.lm-pl tbody,.lm-pl tr,.lm-pl td{display:block}.lm-pl tr:first-child{display:none}.lm-pl tr{margin:0 0 10px;border:1px solid var(--line)}.lm-pl td{border:0;border-top:1px solid var(--line);padding:8px 12px}.lm-pl td:first-child{border-top:0;background:var(--panel);font-weight:500}.lm-pl .lm-th{display:inline;color:var(--sub)}}
+&lt;/style&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;合う枕は、その日によって違う。1つで4つの正解を。&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;首や肩がつらい日は、しっかり支えて&lt;/li&gt;
+&lt;li&gt;リラックスしたい日は、やさしく包み込んで&lt;/li&gt;
+&lt;li&gt;寝返りが多い日は、自然に支えて&lt;/li&gt;
+&lt;li&gt;すっきり目覚めたい日は、やさしく整えて&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;枕選びが失敗する理由は、毎日体が変わるから。「完璧に合わせたはずのオーダーメイド枕が、なぜか合わなくなる日がある。」それは枕がヘタったからでも、あなたの体型が変わったからでもありません。スマートフォンを3時間見続けた首、プレゼンを終えて張り詰めた肩、週末の穏やかな心。私たちのコンディションは、毎日変化しています。固定されたひとつの寝心地に、身体を無理やり合わせる必要はありません。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;「表裏 × くぼみ有無」の掛け合わせ。1つの枕に隠された、4つの正解。&lt;/h2&gt;
+&lt;p&gt;ハイブリッドエアーは、表裏、上下それぞれで異なる寝心地を実現する為、緻密に計算し、各面が異なる密度、かたさ、形状となっております。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;SOFT：オープンセルという特殊素材でやさしく包み込むようなタッチと、抜群の通気性。&lt;/li&gt;
+&lt;li&gt;HARD：しっかり首、肩を支え、寝返りもサポート。&lt;/li&gt;
+&lt;li&gt;流線形：SOFT、HARDそれぞれの面でくぼみを設けており、さらに2種類の寝心地をプラス。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;今日のあなたの身体に応える、4つの寝心地&lt;/h2&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;使い方&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;こんな日に&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;面の向き&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;触覚の質感&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;01 ネックサポート&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;首や肩がつらい日／しっかり支えて&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 HARD　裏 くぼみを上&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;しっかり支える安心感&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;02 ディープクラウド&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;リラックスしたい日／やさしく包み込んで&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 SOFT　裏 くぼみを下&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;やさしく包み込む柔らかさ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;03 アクティブサポート&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;寝返りが多い日／自然に支えて&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 HARD　裏 くぼみを下&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;自然に支える高反発性&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;04 バランスブレンド&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;すっきり目覚めたい日／やさしく整えて&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 SOFT　裏 くぼみを上&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;やさしく整える黄金比&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;h3&gt;01 ネックサポート&lt;/h3&gt;
+&lt;p&gt;スマホやPC作業で前傾気味になった首をそっと支え、正しい寝姿勢をサポートします。首や肩を酷使した1日の終わりに、計算された緩やかな傾斜と適度な反発力で、首元の緊張を優しくリリースする寝心地です。&lt;/p&gt;
+&lt;h3&gt;02 ディープクラウド&lt;/h3&gt;
+&lt;p&gt;Limneの極上素材「スフエアー」を枕用に改良したオープンセル。まるで雲の上に頭を預けたかのような、圧力を感じさせない究極の柔らかさで、がんばった自分を労り、心と体を解放して深い安らぎへと誘う寝心地です。&lt;/p&gt;
+&lt;h3&gt;03 アクティブサポート&lt;/h3&gt;
+&lt;p&gt;沈み込みすぎず、適度な反発力でスムーズな寝返りをサポートします。一晩中無駄な筋力を使わせず自然に支えることで、朝起きたときの首や肩の圧倒的な「軽さ」を実現する寝心地です。&lt;/p&gt;
+&lt;h3&gt;04 バランスブレンド&lt;/h3&gt;
+&lt;p&gt;柔らかさと支えを両立した、黄金比の寝心地。呼吸を整え、どんなコンディションの日でも身体に寄り添って調和し、質の高い睡眠環境をキープすることで、翌朝のクリアで心地よい目覚めを約束します。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;熱と湿気を逃がす、通気性の良い二層構造&lt;/h2&gt;
+&lt;p&gt;オープンセル構造とエアホールで、熱と湿気を逃がします。&lt;/p&gt;
+&lt;p&gt;朝まで、熱がこもらない。頭部を常にニュートラルに。睡眠の質を左右する大きな要因、それは「温度と湿度」です。ウレタン素材の弱点であった熱のこもりやすさを、Limneは独自の二層構造サイエンスで完全に克服しました。&lt;/p&gt;
+&lt;h3&gt;上層　オープンセル層&lt;/h3&gt;
+&lt;p&gt;無数の超微細な気泡（セル）が繋がっている「オープンセル構造」を採用。呼吸をするように、頭部からの熱気と湿気を瞬時に吸収・発散します。&lt;/p&gt;
+&lt;h3&gt;下層　穴と溝加工の硬め層&lt;/h3&gt;
+&lt;p&gt;下層のウレタンには、縦に通り抜ける「エアホール（穴）」と、表面に「空気の通り道（溝）」をデザイン。上層から逃がした熱気を、この溝と穴がファンを回すように外へ送り出します。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;滑らかで、心地いい&lt;/h2&gt;
+&lt;p&gt;滑らかな気持ちよさ、イージーケア、そして睡眠を邪魔しない隠された生地のこだわり。&lt;/p&gt;
+&lt;h3&gt;滑らかで、とろける触覚&lt;/h3&gt;
+&lt;p&gt;頬ずりしたくなるような極上の気持ちよさを追求。デリケートな肌を優しく守ります。&lt;/p&gt;
+&lt;h3&gt;いつでも洗えて、いつも清潔&lt;/h3&gt;
+&lt;p&gt;デリケートな枕カバーは、ご家庭の洗濯機で簡単に丸洗いが可能です。型崩れしにくく、洗うたびに肌馴染みの良さが増していく、上質な耐久性を備えています。枕本体（ウレタンフォーム）は洗えません。&lt;/p&gt;
+&lt;h3&gt;眠りを邪魔しない「隠しファスナー」&lt;/h3&gt;
+&lt;p&gt;ファスナーの金属部が肌に触れたり、寝返り時に引っかかったりしないよう、ファスナーとファスナーラインを完全に生地の奥に隠しました。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;サイズ&lt;/h2&gt;
+&lt;p&gt;65cm × 40cm × 厚み8.5cm&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;枕と合わせて確かめたい、マットレス&lt;/h2&gt;
+&lt;p&gt;枕と一緒に、体を支えるマットレスも確かめてください。ハイブリッドエアーのSOFT面のオープンセルは、スフエアーモデルのマットレスのトップ層に使っている素材「スフエアー」を、枕用に改良したものです。&lt;/p&gt;
+&lt;div class=&quot;lm-links&quot;&gt;&lt;a href=&quot;/collections/mattress&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_hybrid_pdp&quot; data-lm-dest=&quot;mattress_list&quot;&gt;マットレス一覧を見る&lt;/a&gt;&lt;a href=&quot;/products/limne-the-mattress&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_hybrid_pdp&quot; data-lm-dest=&quot;souffair&quot;&gt;スフエアーモデルを見る&lt;/a&gt;&lt;/div&gt;
+&lt;/section&gt;
+{%- endif -%}
+</pre></div></div>
+<div class="file"><h4><span>code/pillow_list.liquid</span><button class="copy" data-t="c3" data-label="コピー">コピー</button></h4><div class="body"><pre id="c3">{% comment %}
+  まくら一覧（https://limne.jp/collections/pillow ）の、商品の並びの下に置く2つの節（②2つのまくらの特徴、③マットレスへの導線）。
+  置き方：まくら一覧のテンプレートで、商品の並び（コレクションのセクション）の直後に「カスタムLiquid」のセクションを足し、この中身を全部貼ります。
+  表示：collection.handle が &#x27;pillow&#x27; のページだけに出ます（ほかのページが同じテンプレートを使っていても出ません）。
+  リンクの計測の目印：data-lm-link=&quot;pillow-to-mattress&quot;（GTMのクリックの計測に使います）。
+{% endcomment %}
+{%- if collection.handle == &#x27;pillow&#x27; -%}
+&lt;style&gt;
+.lm-pl{--ink:#524349;--sub:#756870;--line:#ded7cf;--panel:#f3f0ed;--btn:#c0a294;max-width:960px;margin:0 auto;padding:64px 20px 8px;color:var(--ink);font-size:15px;line-height:1.95;letter-spacing:.04em}
+.lm-pl *{box-sizing:border-box}
+.lm-pl .lm-eyebrow{display:block;margin:0 0 6px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.24em;color:var(--sub)}
+.lm-pl h2{margin:0 0 28px;text-align:center;font-size:24px;font-weight:400;line-height:1.6;letter-spacing:.12em}
+.lm-pl h3{margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:.08em}
+.lm-pl p{margin:0 0 12px}
+.lm-pl ul{margin:0 0 14px;padding-left:1.3em}
+.lm-pl li{margin:4px 0}
+.lm-pl .lm-lead{max-width:760px;margin:0 auto 24px;text-align:center}
+.lm-pl .lm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 8px}
+.lm-pl .lm-cards.two{grid-template-columns:repeat(2,1fr)}
+.lm-pl .lm-card{padding:22px 22px 18px;background:#fff;border:1px solid var(--line);font-size:14px}
+.lm-pl .lm-card h3{margin:0 0 12px}
+.lm-pl .lm-card p{margin:0 0 10px;line-height:1.9}
+.lm-pl .lm-card .lm-more{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lm-pl .lm-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}
+.lm-pl .lm-links a{display:inline-block;min-width:280px;padding:14px 26px;border:1px solid var(--btn);border-radius:50px;color:var(--ink);text-align:center;text-decoration:none;font-size:13px;letter-spacing:.12em}
+.lm-pl .lm-links a:first-child{background:var(--btn);color:#3f3237}
+.lm-pl table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.lm-pl th,.lm-pl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.lm-pl th{background:var(--panel);font-weight:500}
+.lm-pl .lm-th{display:none}
+.lm-pl + .lm-pl{padding-top:40px}
+@media (max-width:749px){.lm-pl{font-size:14px;padding-top:48px}.lm-pl h2{font-size:20px}.lm-pl .lm-cards,.lm-pl .lm-cards.two{grid-template-columns:1fr}.lm-pl .lm-links a{display:block;width:100%;min-width:0;padding:14px 16px;letter-spacing:.04em}.lm-pl table{display:block;background:none;font-size:13px}.lm-pl tbody,.lm-pl tr,.lm-pl td{display:block}.lm-pl tr:first-child{display:none}.lm-pl tr{margin:0 0 10px;border:1px solid var(--line)}.lm-pl td{border:0;border-top:1px solid var(--line);padding:8px 12px}.lm-pl td:first-child{border-top:0;background:var(--panel);font-weight:500}.lm-pl .lm-th{display:inline;color:var(--sub)}}
+&lt;/style&gt;
+&lt;section class=&quot;lm-pl lm-pl--select&quot; aria-labelledby=&quot;lm-pl-select&quot;&gt;
+  &lt;span class=&quot;lm-eyebrow&quot;&gt;FEATURE&lt;/span&gt;
+  &lt;h2 id=&quot;lm-pl-select&quot;&gt;2つのまくらの特徴&lt;/h2&gt;
+  &lt;div class=&quot;lm-cards two&quot;&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;まくらベーシック：寝返りをサポートする&lt;/h3&gt;&lt;p&gt;高さ9cm。頭が沈み込む分を計算して決めた高さで、高さを調節する付属品はありません。やわらかすぎず、かたすぎない弾力性で頭、首を包み込み支えます。適度な反発性で、スムーズな寝返りを手助けします。&lt;/p&gt;&lt;a class=&quot;lm-more&quot; href=&quot;/products/limne_pillow-basic&quot;&gt;まくらベーシックを見る&lt;/a&gt;&lt;/div&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;ハイブリッドエアー：4通りの寝心地と通気性&lt;/h3&gt;&lt;p&gt;厚み8.5cm。表裏と上下を入れ替えて、4通りの寝心地を選べます。オープンセル構造とエアホールで、熱と湿気を逃がします。HARD面は首・肩を支え、寝返りもサポートします。&lt;/p&gt;&lt;a class=&quot;lm-more&quot; href=&quot;/products/limne_pillow-hybrid-air&quot;&gt;ハイブリッドエアーを見る&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--mattress&quot; aria-labelledby=&quot;lm-pl-mattress&quot;&gt;
+  &lt;span class=&quot;lm-eyebrow&quot;&gt;MATTRESS&lt;/span&gt;
+  &lt;h2 id=&quot;lm-pl-mattress&quot;&gt;枕と合わせて確かめたい、マットレスの設計&lt;/h2&gt;
+  &lt;p class=&quot;lm-lead&quot;&gt;枕と一緒に、体を支えるマットレスも確かめてください。まくらベーシックは、リムネマットレスとの相性を考えて開発しました。&lt;/p&gt;
+  &lt;div class=&quot;lm-cards&quot;&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;スフエアーモデル&lt;/h3&gt;&lt;p&gt;身体を面で支え、寝返りのしやすさや通気性に配慮した構造設計&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;リッチコイルモデル&lt;/h3&gt;&lt;p&gt;コイルを上下二層に重ねた「ツインリカバリー構造」で、寝返りがうちやすい設計&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;エントリーモデル&lt;/h3&gt;&lt;p&gt;独自の「ミルキーコイル」を採用した一層のポケットコイル&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;lm-links&quot;&gt;
+    &lt;a href=&quot;/collections/mattress&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_list_s3&quot; data-lm-dest=&quot;mattress_list&quot;&gt;マットレス一覧を見る&lt;/a&gt;
+    &lt;a href=&quot;/products/mattress-souffair_pillow-basic&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_list_s3&quot; data-lm-dest=&quot;set_souffair_basic&quot;&gt;スフエアーモデルとまくらベーシックのセット&lt;/a&gt;
+    &lt;a href=&quot;/products/mattress-rich-coil_pillow-basic&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_list_s3&quot; data-lm-dest=&quot;set_rich_basic&quot;&gt;リッチコイルモデルとまくらベーシックのセット&lt;/a&gt;
+    &lt;a href=&quot;/products/mattress-entry_pillow-basic&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_list_s3&quot; data-lm-dest=&quot;set_entry_basic&quot;&gt;エントリーモデルとまくらベーシックのセット&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+{%- endif -%}
+</pre></div></div>
+<div class="file"><h4><span>sections/limne-pillow-basic-text.liquid</span><button class="copy" data-t="c4" data-label="コピー">コピー</button></h4><div class="body"><pre id="c4">{%- comment -%}
+  まくらベーシック（https://limne.jp/products/limne_pillow-basic ）の、説明画像の文字をページの文字にした節。作り方A（セクションとして足す形）のファイルです。
+  使い方：テーマの「コードを編集」で sections に limne-pillow-basic-text.liquid を作り、この中身をすべて貼ります（手順書の1章「作り方Aの準備」）。
+  置き方：テーマエディタで、まくらベーシックのテンプレートに「セクションを追加」→「LIMNE まくらベーシックの節」を足し、説明画像が並んでいる1つ目の「カスタムLiquid」のセクションの直前に置きます（手順書の3章）。
+  表示：product.handle が、設定「表示する商品のハンドル」（初期値 limne_pillow-basic）と同じページだけに出ます（ほかのページが同じテンプレートを使っていても出ません）。
+  マットレスへのリンクは、このセクションの「ブロック」で足し引きします（手順書の7章）。
+  本文は、作り方B（「カスタムLiquid」に貼る code/pillow_basic_text.liquid）と同じです。同じページには、どちらか1つだけを入れます。
+  リンクの計測の目印：data-lm-link=&quot;pillow-to-mattress&quot;（GTMのクリックの計測に使います）。
+{%- endcomment -%}
+{%- assign lm_handle = section.settings.target_handle | strip -%}
+{%- if lm_handle != blank and product.handle == lm_handle -%}
+&lt;style&gt;
+.lm-pl{--ink:#524349;--sub:#756870;--line:#ded7cf;--panel:#f3f0ed;--btn:#c0a294;max-width:960px;margin:0 auto;padding:64px 20px 8px;color:var(--ink);font-size:15px;line-height:1.95;letter-spacing:.04em}
+.lm-pl *{box-sizing:border-box}
+.lm-pl .lm-eyebrow{display:block;margin:0 0 6px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.24em;color:var(--sub)}
+.lm-pl h2{margin:0 0 28px;text-align:center;font-size:24px;font-weight:400;line-height:1.6;letter-spacing:.12em}
+.lm-pl h3{margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:.08em}
+.lm-pl p{margin:0 0 12px}
+.lm-pl ul{margin:0 0 14px;padding-left:1.3em}
+.lm-pl li{margin:4px 0}
+.lm-pl .lm-lead{max-width:760px;margin:0 auto 24px;text-align:center}
+.lm-pl .lm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 8px}
+.lm-pl .lm-cards.two{grid-template-columns:repeat(2,1fr)}
+.lm-pl .lm-card{padding:22px 22px 18px;background:#fff;border:1px solid var(--line);font-size:14px}
+.lm-pl .lm-card h3{margin:0 0 12px}
+.lm-pl .lm-card p{margin:0 0 10px;line-height:1.9}
+.lm-pl .lm-card .lm-more{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lm-pl .lm-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}
+.lm-pl .lm-links a{display:inline-block;min-width:280px;padding:14px 26px;border:1px solid var(--btn);border-radius:50px;color:var(--ink);text-align:center;text-decoration:none;font-size:13px;letter-spacing:.12em}
+.lm-pl .lm-links a:first-child{background:var(--btn);color:#3f3237}
+.lm-pl table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.lm-pl th,.lm-pl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.lm-pl th{background:var(--panel);font-weight:500}
+.lm-pl .lm-th{display:none}
+.lm-pl + .lm-pl{padding-top:40px}
+@media (max-width:749px){.lm-pl{font-size:14px;padding-top:48px}.lm-pl h2{font-size:20px}.lm-pl .lm-cards,.lm-pl .lm-cards.two{grid-template-columns:1fr}.lm-pl .lm-links a{display:block;width:100%;min-width:0;padding:14px 16px;letter-spacing:.04em}.lm-pl table{display:block;background:none;font-size:13px}.lm-pl tbody,.lm-pl tr,.lm-pl td{display:block}.lm-pl tr:first-child{display:none}.lm-pl tr{margin:0 0 10px;border:1px solid var(--line)}.lm-pl td{border:0;border-top:1px solid var(--line);padding:8px 12px}.lm-pl td:first-child{border-top:0;background:var(--panel);font-weight:500}.lm-pl .lm-th{display:inline;color:var(--sub)}}
+&lt;/style&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;寝返りをサポートする、リムネまくら ベーシック&lt;/h2&gt;
+&lt;p&gt;目指したのは、柔軟性×包容力による理想の寝姿勢。理想的な睡眠環境を追求した、新しい「まくら」誕生。&lt;/p&gt;
+&lt;h3&gt;柔軟性 × 反発性&lt;/h3&gt;
+&lt;p&gt;高評価の秘密は、柔軟性 × 反発性。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;柔軟性：首回りへ違和感をかけずにフィット。寝返りをサポートし理想の睡眠環境を整えます。&lt;/li&gt;
+&lt;li&gt;反発性：やわらかすぎず、かたすぎない弾力性で頭、首を包み込み支え、心地よい睡眠をサポート。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;リムネまくらの特徴&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;point 01：包み込まれる気持ちよさと支えられる安定感&lt;/li&gt;
+&lt;li&gt;point 02：綺麗な寝姿勢を作る適切な高さ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;point 01　リムネマットレスの気持ちよさと安定感を、まくらでも実現&lt;/h3&gt;
+&lt;p&gt;リムネマットレスで使用している高反発素材「スフエアー」をまくら用に改良。リムネらしさのある、やわらかさと安定感を追求。様々な寝方へ素早くフィットし、自然な寝姿勢をサポートします。&lt;/p&gt;
+&lt;p&gt;圧力分散性にも優れているため、頭や首をいたわり、睡眠環境をサポートします。&lt;/p&gt;
+&lt;p&gt;※体圧分散の測定（下の画像の図）：80kg 男性（2024年12月1日体圧分散測定器にて測定）&lt;/p&gt;
+&lt;p&gt;リムネマットレスとリムネまくらの組み合わせで体全体を面で支える構造に。&lt;/p&gt;
+&lt;p&gt;まくらベーシックは、適度な反発性を持ち、スムーズな寝返りを手助けします。リムネマットレスとの相性を考えて開発しました。&lt;/p&gt;
+{%- assign lm_links = 0 -%}
+{%- for block in section.blocks -%}{%- if block.type == &#x27;link&#x27; and block.settings.label != blank and block.settings.url != blank -%}{%- assign lm_links = lm_links | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if lm_links &gt; 0 -%}
+&lt;div class=&quot;lm-links&quot;&gt;
+{%- for block in section.blocks -%}
+{%- if block.type == &#x27;link&#x27; and block.settings.label != blank and block.settings.url != blank -%}
+&lt;a {{ block.shopify_attributes }} href=&quot;{{ block.settings.url | escape }}&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_basic_pdp&quot; data-lm-dest=&quot;{{ block.settings.dest | escape }}&quot;&gt;{{ block.settings.label | escape }}&lt;/a&gt;
+{%- endif -%}
+{%- endfor -%}
+&lt;/div&gt;
+{%- endif -%}
+&lt;h3&gt;point 02　首のカーブをサポートする高さで、首まわりへアプローチ&lt;/h3&gt;
+&lt;p&gt;首のカーブをサポートする高さで首まわりへアプローチ。&lt;/p&gt;
+&lt;p&gt;リムネまくら ベーシックの高さは9cmです。&lt;/p&gt;
+&lt;p&gt;睡眠姿勢を支える高さ：他社マクラは、沈み込みと高さの関係で首元が窮屈になっているのに対し、リムネまくらは首元が窮屈にならず、呼吸のしやすい自然な睡眠姿勢を保てています。&lt;/p&gt;
+&lt;p&gt;横向きでも落ち込まずに睡眠姿勢を支えます。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;納得して選んでほしいから教える、まくら選びのチェックポイント&lt;/h2&gt;
+&lt;h3&gt;CHECK 01　高さ&lt;/h3&gt;
+&lt;p&gt;枕の理想的な高さは、立ったときの姿勢を横になってもキープできている状態と言われております。オーダーメイドの枕でも、作る際は、店頭のマットレスか機械に体を合わせて作るため、後日家で寝ていると、首元がしっくりこないといったこともあるので注意が必要です。&lt;/p&gt;
+&lt;p&gt;まくらベーシックの高さは？&lt;/p&gt;
+&lt;p&gt;まくらベーシックの素材は、あなたの頭の重さに合わせて適切に沈み込み、最適な寝姿勢に近づけます。また、リムネならではの気持ち良さは崩さずに、より多くの方へご満足いただけるようになっております。&lt;/p&gt;
+&lt;h3&gt;CHECK 02　かたさ&lt;/h3&gt;
+&lt;p&gt;硬すぎる枕は、頭が沈み込まず跳ね返してしまうので、首まわりの筋肉が緊張してしまうため、圧迫感がないものが良いと言われております。柔らかすぎる枕は、沈み込みによる底つき感が出て、無理な体勢を作ってしまい、首の負担を感じる場合があります。そのため、ちょうど良い柔らかさで、就寝の際に首回りに圧迫感を感じないものがおすすめです。&lt;/p&gt;
+&lt;p&gt;まくらベーシックの かたさ は？&lt;/p&gt;
+&lt;p&gt;まくらベーシックは、柔軟性に優れているだけでなく、弾力性も感じられるため、首回りをいたわり、くつろげる睡眠環境で、皆様の安眠をサポートします。ボーリングの玉（平均的な頭の重さ5kg）を置いてもリムネが理想とする沈み込みをかなえます。&lt;/p&gt;
+&lt;h3&gt;CHECK 03　寝返りのしやすさ&lt;/h3&gt;
+&lt;p&gt;眠っている際に、ひと晩で20回ほど寝返りをすると言われており、寝返りがうまくできないと血流が悪くなることで、身体へ負担がかかってしまうことがあります。&lt;/p&gt;
+&lt;p&gt;まくらベーシックの寝返りは？&lt;/p&gt;
+&lt;p&gt;まくらベーシックは、適度な反発性を持っており、スムーズな寝返りを手助けします。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE PILLOW BASIC&lt;/span&gt;&lt;h2&gt;枕カバーはいつも清潔に&lt;/h2&gt;
+&lt;p&gt;カバーが取り外し可能で、洗濯機で丸洗いできます。枕本体（ウレタンフォーム）は洗えません。&lt;/p&gt;
+&lt;/section&gt;
+{%- endif -%}
+{% schema %}
+{
+  &quot;name&quot;: &quot;LIMNE まくらベーシックの節&quot;,
+  &quot;limit&quot;: 1,
+  &quot;max_blocks&quot;: 6,
+  &quot;enabled_on&quot;: {
+    &quot;templates&quot;: [
+      &quot;product&quot;
+    ]
+  },
+  &quot;settings&quot;: [
+    {
+      &quot;type&quot;: &quot;header&quot;,
+      &quot;content&quot;: &quot;表示するページ&quot;
+    },
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;id&quot;: &quot;target_handle&quot;,
+      &quot;label&quot;: &quot;表示する商品のハンドル&quot;,
+      &quot;default&quot;: &quot;limne_pillow-basic&quot;,
+      &quot;info&quot;: &quot;このハンドルの商品のページにだけ表示します。通常は変えません（同じテンプレートを使う、ほかの商品のページには出ません）&quot;
+    },
+    {
+      &quot;type&quot;: &quot;paragraph&quot;,
+      &quot;content&quot;: &quot;マットレスへのリンクは「マットレスへのリンク」のブロックで足し引きします。並べ替えはブロックのドラッグで。1つ目のリンクが、色の付いたボタンになります。&quot;
+    }
+  ],
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;link&quot;,
+      &quot;name&quot;: &quot;マットレスへのリンク&quot;,
+      &quot;settings&quot;: [
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;label&quot;,
+          &quot;label&quot;: &quot;リンクの文&quot;,
+          &quot;info&quot;: &quot;リンクの文とリンク先のどちらかが空のブロックは、表示されません&quot;
+        },
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;url&quot;,
+          &quot;label&quot;: &quot;リンク先&quot;,
+          &quot;info&quot;: &quot;「/」から始まる、サイトの中のパスで入れます（例：/collections/mattress）&quot;
+        },
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;dest&quot;,
+          &quot;label&quot;: &quot;計測用の名前&quot;,
+          &quot;info&quot;: &quot;クリックの計測でリンクを見分ける名前です。半角の英数字と「_」で入れます（例：mattress_list）&quot;
+        }
+      ]
+    }
+  ],
+  &quot;presets&quot;: [
+    {
+      &quot;name&quot;: &quot;LIMNE まくらベーシックの節&quot;,
+      &quot;blocks&quot;: [
+        {
+          &quot;type&quot;: &quot;link&quot;,
+          &quot;settings&quot;: {
+            &quot;label&quot;: &quot;マットレス一覧を見る&quot;,
+            &quot;url&quot;: &quot;/collections/mattress&quot;,
+            &quot;dest&quot;: &quot;mattress_list&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+</pre></div></div>
+<div class="file"><h4><span>sections/limne-pillow-hybrid-text.liquid</span><button class="copy" data-t="c5" data-label="コピー">コピー</button></h4><div class="body"><pre id="c5">{%- comment -%}
+  ハイブリッドエアー（https://limne.jp/products/limne_pillow-hybrid-air ）の、説明画像の文字をページの文字にした節（最後にマットレスへの導線）。作り方A（セクションとして足す形）のファイルです。
+  使い方：テーマの「コードを編集」で sections に limne-pillow-hybrid-text.liquid を作り、この中身をすべて貼ります（手順書の1章「作り方Aの準備」）。
+  置き方：テーマエディタで、ハイブリッドエアーのテンプレートに「セクションを追加」→「LIMNE ハイブリッドエアーの節」を足し、説明画像が並んでいる1つ目の「カスタムLiquid」のセクションの直前に置きます（手順書の4章）。
+  表示：product.handle が、設定「表示する商品のハンドル」（初期値 limne_pillow-hybrid-air）と同じページだけに出ます（ほかのページが同じテンプレートを使っていても出ません）。
+  マットレスへのリンクは、このセクションの「ブロック」で足し引きします（手順書の7章）。
+  本文は、作り方B（「カスタムLiquid」に貼る code/pillow_hybrid_text.liquid）と同じです。同じページには、どちらか1つだけを入れます。
+  リンクの計測の目印：data-lm-link=&quot;pillow-to-mattress&quot;（GTMのクリックの計測に使います）。
+{%- endcomment -%}
+{%- assign lm_handle = section.settings.target_handle | strip -%}
+{%- if lm_handle != blank and product.handle == lm_handle -%}
+&lt;style&gt;
+.lm-pl{--ink:#524349;--sub:#756870;--line:#ded7cf;--panel:#f3f0ed;--btn:#c0a294;max-width:960px;margin:0 auto;padding:64px 20px 8px;color:var(--ink);font-size:15px;line-height:1.95;letter-spacing:.04em}
+.lm-pl *{box-sizing:border-box}
+.lm-pl .lm-eyebrow{display:block;margin:0 0 6px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.24em;color:var(--sub)}
+.lm-pl h2{margin:0 0 28px;text-align:center;font-size:24px;font-weight:400;line-height:1.6;letter-spacing:.12em}
+.lm-pl h3{margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:.08em}
+.lm-pl p{margin:0 0 12px}
+.lm-pl ul{margin:0 0 14px;padding-left:1.3em}
+.lm-pl li{margin:4px 0}
+.lm-pl .lm-lead{max-width:760px;margin:0 auto 24px;text-align:center}
+.lm-pl .lm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 8px}
+.lm-pl .lm-cards.two{grid-template-columns:repeat(2,1fr)}
+.lm-pl .lm-card{padding:22px 22px 18px;background:#fff;border:1px solid var(--line);font-size:14px}
+.lm-pl .lm-card h3{margin:0 0 12px}
+.lm-pl .lm-card p{margin:0 0 10px;line-height:1.9}
+.lm-pl .lm-card .lm-more{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lm-pl .lm-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}
+.lm-pl .lm-links a{display:inline-block;min-width:280px;padding:14px 26px;border:1px solid var(--btn);border-radius:50px;color:var(--ink);text-align:center;text-decoration:none;font-size:13px;letter-spacing:.12em}
+.lm-pl .lm-links a:first-child{background:var(--btn);color:#3f3237}
+.lm-pl table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.lm-pl th,.lm-pl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.lm-pl th{background:var(--panel);font-weight:500}
+.lm-pl .lm-th{display:none}
+.lm-pl + .lm-pl{padding-top:40px}
+@media (max-width:749px){.lm-pl{font-size:14px;padding-top:48px}.lm-pl h2{font-size:20px}.lm-pl .lm-cards,.lm-pl .lm-cards.two{grid-template-columns:1fr}.lm-pl .lm-links a{display:block;width:100%;min-width:0;padding:14px 16px;letter-spacing:.04em}.lm-pl table{display:block;background:none;font-size:13px}.lm-pl tbody,.lm-pl tr,.lm-pl td{display:block}.lm-pl tr:first-child{display:none}.lm-pl tr{margin:0 0 10px;border:1px solid var(--line)}.lm-pl td{border:0;border-top:1px solid var(--line);padding:8px 12px}.lm-pl td:first-child{border-top:0;background:var(--panel);font-weight:500}.lm-pl .lm-th{display:inline;color:var(--sub)}}
+&lt;/style&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;合う枕は、その日によって違う。1つで4つの正解を。&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;首や肩がつらい日は、しっかり支えて&lt;/li&gt;
+&lt;li&gt;リラックスしたい日は、やさしく包み込んで&lt;/li&gt;
+&lt;li&gt;寝返りが多い日は、自然に支えて&lt;/li&gt;
+&lt;li&gt;すっきり目覚めたい日は、やさしく整えて&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;枕選びが失敗する理由は、毎日体が変わるから。「完璧に合わせたはずのオーダーメイド枕が、なぜか合わなくなる日がある。」それは枕がヘタったからでも、あなたの体型が変わったからでもありません。スマートフォンを3時間見続けた首、プレゼンを終えて張り詰めた肩、週末の穏やかな心。私たちのコンディションは、毎日変化しています。固定されたひとつの寝心地に、身体を無理やり合わせる必要はありません。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;「表裏 × くぼみ有無」の掛け合わせ。1つの枕に隠された、4つの正解。&lt;/h2&gt;
+&lt;p&gt;ハイブリッドエアーは、表裏、上下それぞれで異なる寝心地を実現する為、緻密に計算し、各面が異なる密度、かたさ、形状となっております。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;SOFT：オープンセルという特殊素材でやさしく包み込むようなタッチと、抜群の通気性。&lt;/li&gt;
+&lt;li&gt;HARD：しっかり首、肩を支え、寝返りもサポート。&lt;/li&gt;
+&lt;li&gt;流線形：SOFT、HARDそれぞれの面でくぼみを設けており、さらに2種類の寝心地をプラス。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;今日のあなたの身体に応える、4つの寝心地&lt;/h2&gt;
+&lt;table&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;使い方&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;こんな日に&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;面の向き&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;触覚の質感&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;01 ネックサポート&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;首や肩がつらい日／しっかり支えて&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 HARD　裏 くぼみを上&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;しっかり支える安心感&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;02 ディープクラウド&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;リラックスしたい日／やさしく包み込んで&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 SOFT　裏 くぼみを下&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;やさしく包み込む柔らかさ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;03 アクティブサポート&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;寝返りが多い日／自然に支えて&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 HARD　裏 くぼみを下&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;自然に支える高反発性&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;04 バランスブレンド&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;こんな日に：&lt;/span&gt;すっきり目覚めたい日／やさしく整えて&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;面の向き：&lt;/span&gt;表 SOFT　裏 くぼみを上&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;lm-th&quot;&gt;触覚の質感：&lt;/span&gt;やさしく整える黄金比&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;h3&gt;01 ネックサポート&lt;/h3&gt;
+&lt;p&gt;スマホやPC作業で前傾気味になった首をそっと支え、正しい寝姿勢をサポートします。首や肩を酷使した1日の終わりに、計算された緩やかな傾斜と適度な反発力で、首元の緊張を優しくリリースする寝心地です。&lt;/p&gt;
+&lt;h3&gt;02 ディープクラウド&lt;/h3&gt;
+&lt;p&gt;Limneの極上素材「スフエアー」を枕用に改良したオープンセル。まるで雲の上に頭を預けたかのような、圧力を感じさせない究極の柔らかさで、がんばった自分を労り、心と体を解放して深い安らぎへと誘う寝心地です。&lt;/p&gt;
+&lt;h3&gt;03 アクティブサポート&lt;/h3&gt;
+&lt;p&gt;沈み込みすぎず、適度な反発力でスムーズな寝返りをサポートします。一晩中無駄な筋力を使わせず自然に支えることで、朝起きたときの首や肩の圧倒的な「軽さ」を実現する寝心地です。&lt;/p&gt;
+&lt;h3&gt;04 バランスブレンド&lt;/h3&gt;
+&lt;p&gt;柔らかさと支えを両立した、黄金比の寝心地。呼吸を整え、どんなコンディションの日でも身体に寄り添って調和し、質の高い睡眠環境をキープすることで、翌朝のクリアで心地よい目覚めを約束します。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;熱と湿気を逃がす、通気性の良い二層構造&lt;/h2&gt;
+&lt;p&gt;オープンセル構造とエアホールで、熱と湿気を逃がします。&lt;/p&gt;
+&lt;p&gt;朝まで、熱がこもらない。頭部を常にニュートラルに。睡眠の質を左右する大きな要因、それは「温度と湿度」です。ウレタン素材の弱点であった熱のこもりやすさを、Limneは独自の二層構造サイエンスで完全に克服しました。&lt;/p&gt;
+&lt;h3&gt;上層　オープンセル層&lt;/h3&gt;
+&lt;p&gt;無数の超微細な気泡（セル）が繋がっている「オープンセル構造」を採用。呼吸をするように、頭部からの熱気と湿気を瞬時に吸収・発散します。&lt;/p&gt;
+&lt;h3&gt;下層　穴と溝加工の硬め層&lt;/h3&gt;
+&lt;p&gt;下層のウレタンには、縦に通り抜ける「エアホール（穴）」と、表面に「空気の通り道（溝）」をデザイン。上層から逃がした熱気を、この溝と穴がファンを回すように外へ送り出します。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;滑らかで、心地いい&lt;/h2&gt;
+&lt;p&gt;滑らかな気持ちよさ、イージーケア、そして睡眠を邪魔しない隠された生地のこだわり。&lt;/p&gt;
+&lt;h3&gt;滑らかで、とろける触覚&lt;/h3&gt;
+&lt;p&gt;頬ずりしたくなるような極上の気持ちよさを追求。デリケートな肌を優しく守ります。&lt;/p&gt;
+&lt;h3&gt;いつでも洗えて、いつも清潔&lt;/h3&gt;
+&lt;p&gt;デリケートな枕カバーは、ご家庭の洗濯機で簡単に丸洗いが可能です。型崩れしにくく、洗うたびに肌馴染みの良さが増していく、上質な耐久性を備えています。枕本体（ウレタンフォーム）は洗えません。&lt;/p&gt;
+&lt;h3&gt;眠りを邪魔しない「隠しファスナー」&lt;/h3&gt;
+&lt;p&gt;ファスナーの金属部が肌に触れたり、寝返り時に引っかかったりしないよう、ファスナーとファスナーラインを完全に生地の奥に隠しました。&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;サイズ&lt;/h2&gt;
+&lt;p&gt;65cm × 40cm × 厚み8.5cm&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--txt&quot; &gt;&lt;span class=&quot;lm-eyebrow&quot;&gt;LIMNE HYBRID AIR&lt;/span&gt;&lt;h2&gt;枕と合わせて確かめたい、マットレス&lt;/h2&gt;
+&lt;p&gt;枕と一緒に、体を支えるマットレスも確かめてください。ハイブリッドエアーのSOFT面のオープンセルは、スフエアーモデルのマットレスのトップ層に使っている素材「スフエアー」を、枕用に改良したものです。&lt;/p&gt;
+{%- assign lm_links = 0 -%}
+{%- for block in section.blocks -%}{%- if block.type == &#x27;link&#x27; and block.settings.label != blank and block.settings.url != blank -%}{%- assign lm_links = lm_links | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if lm_links &gt; 0 -%}
+&lt;div class=&quot;lm-links&quot;&gt;
+{%- for block in section.blocks -%}
+{%- if block.type == &#x27;link&#x27; and block.settings.label != blank and block.settings.url != blank -%}
+&lt;a {{ block.shopify_attributes }} href=&quot;{{ block.settings.url | escape }}&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_hybrid_pdp&quot; data-lm-dest=&quot;{{ block.settings.dest | escape }}&quot;&gt;{{ block.settings.label | escape }}&lt;/a&gt;
+{%- endif -%}
+{%- endfor -%}
+&lt;/div&gt;
+{%- endif -%}
+&lt;/section&gt;
+{%- endif -%}
+{% schema %}
+{
+  &quot;name&quot;: &quot;LIMNE ハイブリッドエアーの節&quot;,
+  &quot;limit&quot;: 1,
+  &quot;max_blocks&quot;: 6,
+  &quot;enabled_on&quot;: {
+    &quot;templates&quot;: [
+      &quot;product&quot;
+    ]
+  },
+  &quot;settings&quot;: [
+    {
+      &quot;type&quot;: &quot;header&quot;,
+      &quot;content&quot;: &quot;表示するページ&quot;
+    },
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;id&quot;: &quot;target_handle&quot;,
+      &quot;label&quot;: &quot;表示する商品のハンドル&quot;,
+      &quot;default&quot;: &quot;limne_pillow-hybrid-air&quot;,
+      &quot;info&quot;: &quot;このハンドルの商品のページにだけ表示します。通常は変えません（同じテンプレートを使う、ほかの商品のページには出ません）&quot;
+    },
+    {
+      &quot;type&quot;: &quot;paragraph&quot;,
+      &quot;content&quot;: &quot;マットレスへのリンクは「マットレスへのリンク」のブロックで足し引きします。並べ替えはブロックのドラッグで。1つ目のリンクが、色の付いたボタンになります。&quot;
+    }
+  ],
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;link&quot;,
+      &quot;name&quot;: &quot;マットレスへのリンク&quot;,
+      &quot;settings&quot;: [
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;label&quot;,
+          &quot;label&quot;: &quot;リンクの文&quot;,
+          &quot;info&quot;: &quot;リンクの文とリンク先のどちらかが空のブロックは、表示されません&quot;
+        },
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;url&quot;,
+          &quot;label&quot;: &quot;リンク先&quot;,
+          &quot;info&quot;: &quot;「/」から始まる、サイトの中のパスで入れます（例：/collections/mattress）&quot;
+        },
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;dest&quot;,
+          &quot;label&quot;: &quot;計測用の名前&quot;,
+          &quot;info&quot;: &quot;クリックの計測でリンクを見分ける名前です。半角の英数字と「_」で入れます（例：mattress_list）&quot;
+        }
+      ]
+    }
+  ],
+  &quot;presets&quot;: [
+    {
+      &quot;name&quot;: &quot;LIMNE ハイブリッドエアーの節&quot;,
+      &quot;blocks&quot;: [
+        {
+          &quot;type&quot;: &quot;link&quot;,
+          &quot;settings&quot;: {
+            &quot;label&quot;: &quot;マットレス一覧を見る&quot;,
+            &quot;url&quot;: &quot;/collections/mattress&quot;,
+            &quot;dest&quot;: &quot;mattress_list&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;link&quot;,
+          &quot;settings&quot;: {
+            &quot;label&quot;: &quot;スフエアーモデルを見る&quot;,
+            &quot;url&quot;: &quot;/products/limne-the-mattress&quot;,
+            &quot;dest&quot;: &quot;souffair&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+</pre></div></div>
+<div class="file"><h4><span>sections/limne-pillow-list.liquid</span><button class="copy" data-t="c6" data-label="コピー">コピー</button></h4><div class="body"><pre id="c6">{%- comment -%}
+  まくら一覧（https://limne.jp/collections/pillow ）の、商品の並びの下に置く2つの節（②2つのまくらの特徴、③マットレスへの導線）。作り方A（セクションとして足す形）のファイルです。
+  使い方：テーマの「コードを編集」で sections に limne-pillow-list.liquid を作り、この中身をすべて貼ります（手順書の1章「作り方Aの準備」）。
+  置き方：テーマエディタで、まくら一覧のテンプレートに「セクションを追加」→「LIMNE まくら一覧の節」を足し、商品の並び（コレクションのセクション）の直後に置きます（手順書の2章）。
+  表示：collection.handle が、設定「表示するコレクションのハンドル」（初期値 pillow）と同じページだけに出ます（ほかのページが同じテンプレートを使っていても出ません）。
+  マットレスへのリンクは、このセクションの「ブロック」で足し引きします（手順書の7章）。
+  本文は、作り方B（「カスタムLiquid」に貼る code/pillow_list.liquid）と同じです。同じページには、どちらか1つだけを入れます。
+  リンクの計測の目印：data-lm-link=&quot;pillow-to-mattress&quot;（GTMのクリックの計測に使います）。
+{%- endcomment -%}
+{%- assign lm_handle = section.settings.target_handle | strip -%}
+{%- if lm_handle != blank and collection.handle == lm_handle -%}
+&lt;style&gt;
+.lm-pl{--ink:#524349;--sub:#756870;--line:#ded7cf;--panel:#f3f0ed;--btn:#c0a294;max-width:960px;margin:0 auto;padding:64px 20px 8px;color:var(--ink);font-size:15px;line-height:1.95;letter-spacing:.04em}
+.lm-pl *{box-sizing:border-box}
+.lm-pl .lm-eyebrow{display:block;margin:0 0 6px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.24em;color:var(--sub)}
+.lm-pl h2{margin:0 0 28px;text-align:center;font-size:24px;font-weight:400;line-height:1.6;letter-spacing:.12em}
+.lm-pl h3{margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:.08em}
+.lm-pl p{margin:0 0 12px}
+.lm-pl ul{margin:0 0 14px;padding-left:1.3em}
+.lm-pl li{margin:4px 0}
+.lm-pl .lm-lead{max-width:760px;margin:0 auto 24px;text-align:center}
+.lm-pl .lm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 8px}
+.lm-pl .lm-cards.two{grid-template-columns:repeat(2,1fr)}
+.lm-pl .lm-card{padding:22px 22px 18px;background:#fff;border:1px solid var(--line);font-size:14px}
+.lm-pl .lm-card h3{margin:0 0 12px}
+.lm-pl .lm-card p{margin:0 0 10px;line-height:1.9}
+.lm-pl .lm-card .lm-more{display:inline-block;margin-top:4px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lm-pl .lm-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0}
+.lm-pl .lm-links a{display:inline-block;min-width:280px;padding:14px 26px;border:1px solid var(--btn);border-radius:50px;color:var(--ink);text-align:center;text-decoration:none;font-size:13px;letter-spacing:.12em}
+.lm-pl .lm-links a:first-child{background:var(--btn);color:#3f3237}
+.lm-pl table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.lm-pl th,.lm-pl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.lm-pl th{background:var(--panel);font-weight:500}
+.lm-pl .lm-th{display:none}
+.lm-pl + .lm-pl{padding-top:40px}
+@media (max-width:749px){.lm-pl{font-size:14px;padding-top:48px}.lm-pl h2{font-size:20px}.lm-pl .lm-cards,.lm-pl .lm-cards.two{grid-template-columns:1fr}.lm-pl .lm-links a{display:block;width:100%;min-width:0;padding:14px 16px;letter-spacing:.04em}.lm-pl table{display:block;background:none;font-size:13px}.lm-pl tbody,.lm-pl tr,.lm-pl td{display:block}.lm-pl tr:first-child{display:none}.lm-pl tr{margin:0 0 10px;border:1px solid var(--line)}.lm-pl td{border:0;border-top:1px solid var(--line);padding:8px 12px}.lm-pl td:first-child{border-top:0;background:var(--panel);font-weight:500}.lm-pl .lm-th{display:inline;color:var(--sub)}}
+&lt;/style&gt;
+&lt;section class=&quot;lm-pl lm-pl--select&quot; aria-labelledby=&quot;lm-pl-select&quot;&gt;
+  &lt;span class=&quot;lm-eyebrow&quot;&gt;FEATURE&lt;/span&gt;
+  &lt;h2 id=&quot;lm-pl-select&quot;&gt;2つのまくらの特徴&lt;/h2&gt;
+  &lt;div class=&quot;lm-cards two&quot;&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;まくらベーシック：寝返りをサポートする&lt;/h3&gt;&lt;p&gt;高さ9cm。頭が沈み込む分を計算して決めた高さで、高さを調節する付属品はありません。やわらかすぎず、かたすぎない弾力性で頭、首を包み込み支えます。適度な反発性で、スムーズな寝返りを手助けします。&lt;/p&gt;&lt;a class=&quot;lm-more&quot; href=&quot;/products/limne_pillow-basic&quot;&gt;まくらベーシックを見る&lt;/a&gt;&lt;/div&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;ハイブリッドエアー：4通りの寝心地と通気性&lt;/h3&gt;&lt;p&gt;厚み8.5cm。表裏と上下を入れ替えて、4通りの寝心地を選べます。オープンセル構造とエアホールで、熱と湿気を逃がします。HARD面は首・肩を支え、寝返りもサポートします。&lt;/p&gt;&lt;a class=&quot;lm-more&quot; href=&quot;/products/limne_pillow-hybrid-air&quot;&gt;ハイブリッドエアーを見る&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;lm-pl lm-pl--mattress&quot; aria-labelledby=&quot;lm-pl-mattress&quot;&gt;
+  &lt;span class=&quot;lm-eyebrow&quot;&gt;MATTRESS&lt;/span&gt;
+  &lt;h2 id=&quot;lm-pl-mattress&quot;&gt;枕と合わせて確かめたい、マットレスの設計&lt;/h2&gt;
+  &lt;p class=&quot;lm-lead&quot;&gt;枕と一緒に、体を支えるマットレスも確かめてください。まくらベーシックは、リムネマットレスとの相性を考えて開発しました。&lt;/p&gt;
+  &lt;div class=&quot;lm-cards&quot;&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;スフエアーモデル&lt;/h3&gt;&lt;p&gt;身体を面で支え、寝返りのしやすさや通気性に配慮した構造設計&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;リッチコイルモデル&lt;/h3&gt;&lt;p&gt;コイルを上下二層に重ねた「ツインリカバリー構造」で、寝返りがうちやすい設計&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;lm-card&quot;&gt;&lt;h3&gt;エントリーモデル&lt;/h3&gt;&lt;p&gt;独自の「ミルキーコイル」を採用した一層のポケットコイル&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+{%- assign lm_links = 0 -%}
+{%- for block in section.blocks -%}{%- if block.type == &#x27;link&#x27; and block.settings.label != blank and block.settings.url != blank -%}{%- assign lm_links = lm_links | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if lm_links &gt; 0 -%}
+&lt;div class=&quot;lm-links&quot;&gt;
+{%- for block in section.blocks -%}
+{%- if block.type == &#x27;link&#x27; and block.settings.label != blank and block.settings.url != blank -%}
+&lt;a {{ block.shopify_attributes }} href=&quot;{{ block.settings.url | escape }}&quot; data-lm-link=&quot;pillow-to-mattress&quot; data-lm-place=&quot;pillow_list_s3&quot; data-lm-dest=&quot;{{ block.settings.dest | escape }}&quot;&gt;{{ block.settings.label | escape }}&lt;/a&gt;
+{%- endif -%}
+{%- endfor -%}
+&lt;/div&gt;
+{%- endif -%}
+&lt;/section&gt;
+{%- endif -%}
+{% schema %}
+{
+  &quot;name&quot;: &quot;LIMNE まくら一覧の節&quot;,
+  &quot;limit&quot;: 1,
+  &quot;max_blocks&quot;: 12,
+  &quot;enabled_on&quot;: {
+    &quot;templates&quot;: [
+      &quot;collection&quot;
+    ]
+  },
+  &quot;settings&quot;: [
+    {
+      &quot;type&quot;: &quot;header&quot;,
+      &quot;content&quot;: &quot;表示するページ&quot;
+    },
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;id&quot;: &quot;target_handle&quot;,
+      &quot;label&quot;: &quot;表示するコレクションのハンドル&quot;,
+      &quot;default&quot;: &quot;pillow&quot;,
+      &quot;info&quot;: &quot;このハンドルのコレクションのページにだけ表示します。通常は変えません（同じテンプレートを使う、ほかのコレクションのページには出ません）&quot;
+    },
+    {
+      &quot;type&quot;: &quot;paragraph&quot;,
+      &quot;content&quot;: &quot;マットレスへのリンクは「マットレスへのリンク」のブロックで足し引きします。並べ替えはブロックのドラッグで。1つ目のリンクが、色の付いたボタンになります。&quot;
+    }
+  ],
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;link&quot;,
+      &quot;name&quot;: &quot;マットレスへのリンク&quot;,
+      &quot;settings&quot;: [
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;label&quot;,
+          &quot;label&quot;: &quot;リンクの文&quot;,
+          &quot;info&quot;: &quot;リンクの文とリンク先のどちらかが空のブロックは、表示されません&quot;
+        },
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;url&quot;,
+          &quot;label&quot;: &quot;リンク先&quot;,
+          &quot;info&quot;: &quot;「/」から始まる、サイトの中のパスで入れます（例：/collections/mattress）&quot;
+        },
+        {
+          &quot;type&quot;: &quot;text&quot;,
+          &quot;id&quot;: &quot;dest&quot;,
+          &quot;label&quot;: &quot;計測用の名前&quot;,
+          &quot;info&quot;: &quot;クリックの計測でリンクを見分ける名前です。半角の英数字と「_」で入れます（例：mattress_list）&quot;
+        }
+      ]
+    }
+  ],
+  &quot;presets&quot;: [
+    {
+      &quot;name&quot;: &quot;LIMNE まくら一覧の節&quot;,
+      &quot;blocks&quot;: [
+        {
+          &quot;type&quot;: &quot;link&quot;,
+          &quot;settings&quot;: {
+            &quot;label&quot;: &quot;マットレス一覧を見る&quot;,
+            &quot;url&quot;: &quot;/collections/mattress&quot;,
+            &quot;dest&quot;: &quot;mattress_list&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;link&quot;,
+          &quot;settings&quot;: {
+            &quot;label&quot;: &quot;スフエアーモデルとまくらベーシックのセット&quot;,
+            &quot;url&quot;: &quot;/products/mattress-souffair_pillow-basic&quot;,
+            &quot;dest&quot;: &quot;set_souffair_basic&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;link&quot;,
+          &quot;settings&quot;: {
+            &quot;label&quot;: &quot;リッチコイルモデルとまくらベーシックのセット&quot;,
+            &quot;url&quot;: &quot;/products/mattress-rich-coil_pillow-basic&quot;,
+            &quot;dest&quot;: &quot;set_rich_basic&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;link&quot;,
+          &quot;settings&quot;: {
+            &quot;label&quot;: &quot;エントリーモデルとまくらベーシックのセット&quot;,
+            &quot;url&quot;: &quot;/products/mattress-entry_pillow-basic&quot;,
+            &quot;dest&quot;: &quot;set_entry_basic&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+</pre></div></div></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('button.copy');if(!b)return;var t=document.getElementById(b.dataset.t);
 if(b.dataset.mode==='rich'){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
 else{var sel=function(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました（Ctrl+Cでコピー）';setTimeout(function(){b.textContent=b.dataset.label},4000);};
